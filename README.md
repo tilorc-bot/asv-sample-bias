@@ -10,9 +10,34 @@ results collected on a Raspberry Pi 3B at
 nth_sample_bias.py        the module (self-contained)
 test_nth_sample_bias.py   unit tests (offline) + one network-marked integration test
 pytest.ini                marker registration; deselects the network test by default
+colab_analysis.ipynb      ready-to-run Colab notebook
 ```
 
 Requires `pandas`; `requests` is imported lazily and only for downloading.
+
+## Install
+
+```bash
+pip install "asv-sample-bias[download] @ git+https://github.com/tilorc-bot/asv-sample-bias.git"
+```
+
+The `download` extra pulls in `requests`; omit it if you only analyse blobs you
+already have. Installing exposes the module as `nth_sample_bias` and a CLI as
+`asv-sample-bias`.
+
+### In Colab
+
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/tilorc-bot/asv-sample-bias/blob/main/colab_analysis.ipynb)
+
+`colab_analysis.ipynb` in this repo is a ready-to-run notebook: install, load,
+diagnostics, the position sweep, a chart, and the comparison against the
+length-10-only subset. Point the blob cache at a writable directory first:
+
+```python
+!pip install --quiet "asv-sample-bias[download] @ git+https://github.com/tilorc-bot/asv-sample-bias.git"
+import os
+os.environ["NTH_SAMPLE_BIAS_CACHE"] = "/content/asv_cache"
+```
 
 ## Usage
 
